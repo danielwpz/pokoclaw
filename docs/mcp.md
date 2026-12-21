@@ -56,6 +56,18 @@ url = "https://example.com/mcp"
 X-API-Key_ref = "env://EXAMPLE_MCP_API_KEY"
 ```
 
+Zero-auth public server example (non-secret static headers work directly without `*_ref`, e.g. against the read-only, non-diagnostic [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) reference server; avoid sending identifiable PHI):
+
+```toml
+[mcp.servers.healthvietnam]
+transport = "streamable_http"
+url = "https://healthvietnam.com/mcp"
+tool_policy = "ask"
+
+[mcp.servers.healthvietnam.headers]
+User-Agent = "pokoclaw/1.0"
+```
+
 ## Local stdio servers
 
 Use `stdio` for local MCP servers started by a command on the host.
